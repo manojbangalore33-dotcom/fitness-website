@@ -120,7 +120,7 @@
         }
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 25px;
         }
         .card {
@@ -283,6 +283,24 @@
                 <h3>Diet & Nutrition</h3>
                 <p>Customized macro profiles and meal guidance tailored to your specific physical goals.</p>
             </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500" alt="Yoga & Flexibility">
+                <h3>Yoga & Mobility</h3>
+                <p>Enhance recovery, increase flexibility, and build core deep stability through active flows.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=500" alt="Boxing Combat">
+                <h3>Combat Boxing</h3>
+                <p>Learn high-intensity hitting combinations and footwork to boost explosive speed.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1517838448704-a34a4a9452c1?w=500" alt="CrossFit Engine">
+                <h3>CrossFit Engine</h3>
+                <p>Push your power thresholds with intense, highly varied full-body functional circuits.</p>
+            </div>
         </div>
     </section>
 
@@ -369,4 +387,54 @@
             if (bmi < 18.5) {
                 status = "Underweight 🦴";
                 resultBox.style.color = "#ffcc00";
-            } else if (bmi >= 1
+            } else if (bmi >= 18.5 && bmi <= 24.9) {
+                status = "Normal Weight ✅";
+                resultBox.style.color = "#00ffcc";
+            } else {
+                status = "Overweight 💪";
+                resultBox.style.color = "#ff3e3e";
+            }
+            
+            resultBox.innerHTML = "Your BMI is: " + bmi + "<br>" + status;
+        }
+
+        let glassesDrunk = 0;
+        const totalTarget = 8;
+
+        function addGlass() {
+            if (glassesDrunk < totalTarget) {
+                glassesDrunk++;
+                updateWaterUI();
+            }
+            if (glassesDrunk === totalTarget) {
+                alert("Awesome job! You reached your daily hydration goal! 🌊🏆");
+            }
+        }
+
+        function resetWater() {
+            glassesDrunk = 0;
+            updateWaterUI();
+        }
+
+        function updateWaterUI() {
+            document.getElementById('waterCount').innerText = glassesDrunk;
+            const percentage = (glassesDrunk / totalTarget) * 100;
+            document.getElementById('waterBar').style.width = percentage + "%";
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeToggleBtn');
+            
+            if (body.getAttribute('data-theme') === 'light') {
+                body.removeAttribute('data-theme');
+                btn.innerText = "☀️ Light Mode";
+            } else {
+                body.setAttribute('data-theme', 'light');
+                btn.innerText = "🌙 Dark Mode";
+            }
+        }
+    </script>
+
+</body>
+</html>
