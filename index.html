@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulse Fitness</title>
+    <style>
+        /* CSS Variables to handle themes easily */
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #111827;
+            --text-color: #f8fafc;
+            --sub-text: #94a3b8;
+            --border-color: #1e293b;
+        }
+
+        /* Light mode variations */
+        [data-theme="light"] {
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-color: #0f172a;
+            --sub-text: #475569;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+        /* Navigation Bar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff3e3e;
+        }
+        .logo span {
+            color: var(--text-color);
+        }
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--sub-text);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: #ff3e3e;
+        }
+        /* Theme Button */
+        .theme-btn {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        /* Hero Welcome Section */
+        .hero {
+            padding: 120px 8%;
+            text-align: left;
+            max-width: 800px;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        .hero h1 span {
+            color: #ff3e3e;
+        }
+        .hero p {
+            color: var(--sub-text);
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        /* Programs Section Grid */
+        .programs-section {
+            padding: 80px 8% 40px 8%;
+        }
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        .section-title span {
+            color: #ff3e3e;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+        .card p {
+            color: var(--sub-text);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        /* Tools & Trackers Container */
+        .tools-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 80px 8% 100px 8%;
+        }
+        .form-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--sub-text);
+            font-size: 0.9rem;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-color);
+            font-size: 1rem;
+            outline: none;
+        }
+        .form-group input:focus {
+            border-color: #ff3e3e;
+        }
+        .submit-btn {
+            background-color: #ff3e3e;
+            color: #fff;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .submit-btn:hover {
+            background-color: #e02f2f;
+        }
+        /* BMI Display Box */
+        .bmi-result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: var(--bg-color);
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        /* Tracker Styles */
+        .water-display {
+            font-size: 3rem;
+            text-align: center;
+            margin: 20px 0;
+            color: #38bdf8;
+        }
+        .progress-bar-container {
+            background-color: var(--bg-color);
+            border-radius: 10px;
+            height: 20px;
+            width: 100%;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+        .progress-bar {
+            background-color: #38bdf8;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        /* Modern Footer */
+        footer {
+            background-color: var(--card-bg);
+            text-align: center;
+            padding: 30px;
+            color: var(--sub-text);
+            border-top: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Pulse<span>Fit</span></div>
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#tools">Tools</a></li>
+            </ul>
+            <button class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()">☀️ Light Mode</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Push Your Limits,<br>Shape Your <span>Future</span></h1>
+        <p>Track your workouts, follow premium nutrition plans, and achieve your dream physique with expert guidance.</p>
+    </section>
+
+    <section class="programs-section" id="programs">
+        <h2 class="section-title">Our Training <span>Programs</span></h2>
+        
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500" alt="Strength Training">
+                <h3>Strength Training</h3>
+                <p>Build solid muscle and increase your core power with structured weightlifting.</p>
+            </div>
+            
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1518459031867-a89b944bffe4?w=500" alt="Cardio">
+                <h3>Cardio & Burn</h3>
+                <p>High-energy routines designed to shred fat, improve stamina, and boost heart health.</p>
+            </div>
+            
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500" alt="Diet and Nutrition">
+                <h3>Diet & Nutrition</h3>
+                <p>Customized macro profiles and meal guidance tailored to your specific physical goals.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="tools-container" id="tools">
+        
+        <div class="form-box">
+            <div>
+                <h2 class="section-title" style="font-size: 1.6rem; margin-bottom: 20px;">BMI <span>Calculator</span></h2>
+                <form onsubmit="calculateBMI(event)">
+                    <div class="form-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" step="0.1" required placeholder="e.g. 70">
+                    </div>
+                    <div class="form-group">
+                        <label for="height">Height (cm)</label>
+                        <input type="number" id="height" step="0.1" required placeholder="e.g. 175">
+                    </div>
+                    <button type="submit" class="submit-btn" style="background-color: #00ffcc; color: #111827;">Calculate BMI</button>
+                </form>
+            </div>
+            <div id="bmiResultBox" class="bmi-result"></div>
+        </div>
+
+        <div class="form-box">
+            <div>
+                <h2 class="section-title" style="font-size: 1.6rem; margin-bottom: 20px;">Hydration <span>Tracker</span></h2>
+                <p style="color: var(--sub-text); font-size: 0.9rem; text-align: center;">Target: 8 Glasses Daily</p>
+                <div class="water-display"><span id="waterCount">0</span> / 8</div>
+                
+                <div class="progress-bar-container">
+                    <div id="waterBar" class="progress-bar"></div>
+                </div>
+            </div>
+            <div>
+                <button class="submit-btn" onclick="addGlass()" style="background-color: #38bdf8; color: #0f172a;">Drink 1 Glass 💧</button>
+                <button onclick="resetWater()" style="background: none; border: none; color: #64748b; font-size: 0.85rem; cursor: pointer; width: 100%; text-align: center; margin-top: 10px; text-decoration: underline;">Reset Tracker</button>
+            </div>
+        </div>
+
+        <div class="form-box">
+            <div>
+                <h2 class="section-title" style="font-size: 1.6rem; margin-bottom: 20px;">Join the <span>Club</span></h2>
+                <form onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required placeholder="Enter your email">
+                    </div>
+                    <button type="submit" class="submit-btn">Get Started Today</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Pulse Fitness. All rights reserved. Designed beautifully.</p>
+    </footer>
+
+    <script>
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const nameValue = document.getElementById('name').value;
+            alert("Awesome, " + nameValue + "! Your registration is successful. 🔥");
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+        }
+
+        function calculateBMI(event) {
+            event.preventDefault();
+            const weight = parseFloat(document.getElementById('weight').value);
+            const heightCm = parseFloat(document.getElementById('height').value);
+            
+            const heightM = heightCm / 100;
+            const bmi = (weight / (heightM * heightM)).toFixed(1);
+            
+            const resultBox = document.getElementById('bmiResultBox');
+            resultBox.style.display = 'block';
+            
+            let status = "";
+            if (bmi < 18.5) {
+                status = "Underweight 🦴";
+                resultBox.style.color = "#ffcc00";
+            } else if (bmi >= 1
